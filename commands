@@ -1,0 +1,16 @@
+python2 -m venv .venv
+source .venv/bin/activate
+pip install -r requirement.txt
+streamlit run nook_streamlit.py 
+python3 -m unittest -v
+python3 -m unittest -v test_nook.py
+
+python3 nook.py add -t "장보기" -c "우유, 계란"   # 바로 추가
+python3 nook.py add                              # $EDITOR가 열림 (첫 줄=제목, 빈 줄, 본문)
+echo "본문" | python3 nook.py add -t "파이프"     # stdin으로 본문
+python3 nook.py ls                               # 목록 (인자 없이 실행해도 동일)
+python3 nook.py show 3                           # 보기
+python3 nook.py edit 3                           # 에디터로 수정
+python3 nook.py search 프로젝                    # 제목+본문 검색 (접두사 일치)
+python3 nook.py rm 3                             # 삭제 (확인 질문, -y로 생략)
+python3 nook.py export ./notes_md                # 전체를 .md 파일로 내보내기
